@@ -1,0 +1,6 @@
+indicador,valor
+linhas_train,3000888
+linhas_test,28512
+vendas_zero_pct,31.3
+outliers_assinalados,52503
+linhas_em_feriado,151734
