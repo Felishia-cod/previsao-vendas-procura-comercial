@@ -1,5 +1,5 @@
 
-dados_originais/
+#dados_originais/
 .venv/
 __pycache__/
 *.pyc
