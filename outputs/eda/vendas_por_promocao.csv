@@ -1,0 +1,3 @@
+tem_promocao,count,mean,median,sum,situacao
+False,2389559,158.24668139364272,3.0,378139781.7443115,Sem promoção
+True,611329,1137.6937303133943,373.0,695505170.458757,Com promoção

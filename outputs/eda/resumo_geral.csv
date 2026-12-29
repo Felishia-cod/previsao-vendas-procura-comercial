@@ -1,0 +1,14 @@
+indicador,valor
+total_registos,3000888
+data_inicial,2013-01-01 00:00:00
+data_final,2017-08-15 00:00:00
+total_lojas,54
+total_familias,33
+vendas_totais,1073644952.2030684
+venda_media,357.77574911261877
+venda_mediana,11.0
+venda_minima,0.0
+venda_maxima,124717.0
+registos_com_vendas_zero,939130
+percentagem_vendas_zero,31.29506999261552
+total_promocoes,7810622
