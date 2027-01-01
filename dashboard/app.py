@@ -27,27 +27,27 @@ st.set_page_config(page_title="Previsão de Vendas | ISPTEC", page_icon="📈", 
 CSS = """
 <style>
 :root{
-  --navy:#0B2E52; --blue:#0B4F8A; --blue2:#1E7BC4; --sky:#EAF3FB;
-  --line:#DDE7F1; --ink:#1E2E40; --muted:#5C6E82; --bg:#F3F7FB;
+  --navy:#123653; --blue:#4C91B8; --blue2:#4C91B8; --sky:#DCE8EF;
+  --line:#D3DDE5; --ink:#263746; --muted:#5B6B79; --bg:#F2F5F7;
 }
 .stApp{background:var(--bg); color:var(--ink); font-family:'Segoe UI',system-ui,sans-serif;}
 .block-container{padding:0 2.4rem 3rem 2.4rem; max-width:1460px;}
 
 /* Sidebar */
 section[data-testid="stSidebar"]{
-  background:linear-gradient(180deg,#0B2E52 0%,#103E6C 55%,#0B4F8A 100%);
+  background:#123653;
   border-right:none;
 }
-section[data-testid="stSidebar"] *{color:#EAF3FB;}
+section[data-testid="stSidebar"] *{color:#EDF3F7;}
 section[data-testid="stSidebar"] .sb-brand{
-  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
   border-radius:12px; padding:14px 16px; margin-bottom:14px;
 }
 section[data-testid="stSidebar"] .sb-brand h2{color:#fff; font-size:1.15rem; margin:0 0 3px 0;}
-section[data-testid="stSidebar"] .sb-brand p{color:#BFD8EE; font-size:.78rem; margin:0; line-height:1.45;}
+section[data-testid="stSidebar"] .sb-brand p{color:#D7E4EE; font-size:.78rem; margin:0; line-height:1.45;}
 section[data-testid="stSidebar"] .sb-label{
   font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
-  color:#9CC4E6; font-weight:700; margin:6px 0 8px 2px;
+  color:#C7D8E5; font-weight:700; margin:6px 0 8px 2px;
 }
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.25rem;}
 section[data-testid="stSidebar"] .stButton{margin:0;}
@@ -102,38 +102,38 @@ div[data-testid="stMetric"]{
   border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(11,46,82,.04);
 }
 div[data-testid="stMetricLabel"]{color:var(--muted);font-size:.8rem;font-weight:600;}
-div[data-testid="stMetricValue"]{color:var(--navy);font-size:1.55rem;font-weight:800;}
+div[data-testid="stMetricValue"]{color:#123653;font-size:1.55rem;font-weight:800;}
 div[data-testid="stMetricDelta"]{font-size:.78rem;}
 
 /* Chart card */
 div[data-testid="stLayoutWrapper"] > div[data-testid="stVerticalBlock"]{
-  background:#fff;border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 3px 12px rgba(11,46,82,.05);padding:12px 16px 8px 16px;margin:0 0 18px 0;
+  background:#FFFFFF;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 10px rgba(18,54,83,.04);padding:12px 16px 8px 16px;margin:0 0 18px 0;
 }
-.card-title{color:var(--navy);font-size:1.05rem;font-weight:700;margin:6px 4px 2px 4px;
-  padding-left:12px;border-left:4px solid var(--blue2);line-height:1.35;}
+.card-title{color:#123653;font-size:1.05rem;font-weight:700;margin:6px 4px 2px 4px;
+  padding-left:12px;border-left:4px solid #4C91B8;line-height:1.35;}
 .card-sub{color:var(--muted);font-size:.84rem;margin:0 4px 8px 16px;}
 div[data-testid="stImageContainer"]{padding:0 4px;}
 
 /* Reading guide */
-.read-box{background:#F6FAFE;border:1px solid #D9E8F5;border-left:4px solid var(--blue2);
+.read-box{background:#F7FAFB;border:1px solid #D5E2EB;border-left:4px solid #4C91B8;
   border-radius:0 10px 10px 0;margin:6px 4px 4px 4px;padding:12px 16px;}
 .read-box .read-h{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--blue);margin-bottom:9px;}
+  color:#123653;margin-bottom:9px;}
 .read-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;}
 .read-item{font-size:.83rem;color:var(--ink);line-height:1.45;}
-.read-item b{color:var(--navy);font-weight:700;}
-.read-item.key{grid-column:1/-1;background:#EAF3FB;border-radius:8px;padding:8px 12px;}
+.read-item b{color:#123653;font-weight:700;}
+.read-item.key{grid-column:1/-1;background:#DCE8EF;border-radius:8px;padding:8px 12px;}
 
 /* Notes & alerts */
-div[data-testid="stAlert"]{border-radius:10px;font-size:.88rem;border:1px solid #C9DFF2;}
-div[data-testid="stInfo"]{background:#EAF3FB;color:#16466F;}
-div[data-testid="stWarning"]{background:#FFF7E8;color:#7A5210;border-color:#F0D9A8;}
+div[data-testid="stAlert"]{border-radius:10px;font-size:.88rem;border:1px solid #D3DEE7;}
+div[data-testid="stInfo"]{background:#DCE8EF;color:#123653;}
+div[data-testid="stWarning"]{background:#F7F2E8;color:#6B5A3A;border-color:#E6D9BF;}
 .stCaptionContainer p{color:var(--muted);font-size:.84rem;}
-h3{color:var(--navy);font-size:1.05rem;font-weight:700;}
+h3{color:#123653;font-size:1.05rem;font-weight:700;}
 .stTabs [data-baseweb="tab-list"]{gap:6px;}
 .stTabs [data-baseweb="tab"]{border-radius:9px 9px 0 0;font-weight:600;color:var(--muted);}
-.stTabs [aria-selected="true"]{color:var(--blue);}
+ .stTabs [aria-selected="true"]{color:#4C91B8;}
 div[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
 .stDivider{border-color:var(--line);}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px;}
@@ -347,7 +347,7 @@ def main() -> None:
         with st.container(border=True):
             card("Ranking das 10 famílias com maior volume de vendas", "Total acumulado no período completo (2013–2017)")
             top10 = t_pareto.head(10).sort_values("vendas_totais", ascending=True)
-            st.pyplot(graficos.barras_horizontais(top10, "family", "vendas_totais", "", "Vendas totais (unidades)", top_n=10, color="#0B4F8A"), width="stretch")
+            st.pyplot(graficos.barras_horizontais(top10, "family", "vendas_totais", "", "Vendas totais (unidades)", top_n=10, color=None), width="stretch")
             explicar(
                 "Compara as famílias com maior contribuição para o volume total de vendas.",
                 "Vendas totais acumuladas (unidades).",
@@ -399,7 +399,7 @@ def main() -> None:
                     s["semana"] = s["date"].dt.to_period("W").apply(lambda r: r.start_time)
                     sem = s.groupby("semana", as_index=False)["sales"].sum()
                     fig, ax = graficos._fig((11, 4.2))
-                    ax.plot(sem["semana"], sem["sales"], color="#0B4F8A", linewidth=2, label="Vendas semanais (soma)")
+                    ax.plot(sem["semana"], sem["sales"], color="#3F8F8B", linewidth=2, label="Vendas semanais (soma)")
                     graficos._ax(ax, "", "Semana", "Vendas semanais (unidades)")
                     graficos._legend(ax)
                     fig.tight_layout()
@@ -496,7 +496,7 @@ def main() -> None:
         with st.container(border=True):
             card("Comparação das vendas entre as 54 lojas", "Volume total por loja · ordenado decrescentemente")
             loja_ordenada = t_vendas_loja.sort_values("vendas_totais", ascending=True)
-            st.pyplot(graficos.barras_horizontais(loja_ordenada, "store_nbr", "vendas_totais", "", "Vendas totais (unidades)", top_n=54, color="#1E7BC4"), width="stretch")
+            st.pyplot(graficos.barras_horizontais(loja_ordenada, "store_nbr", "vendas_totais", "", "Vendas totais (unidades)", top_n=54, color="#6C7FA6"), width="stretch")
             explicar(
                 "Volume total vendido por cada loja no período observado.",
                 "Vendas totais (unidades).", "Identificador da loja (store_nbr).",
@@ -545,7 +545,7 @@ def main() -> None:
         c1, c2 = st.columns(2)
         with c1, st.container(border=True):
             card("Vendas médias por dia da semana", "Índice normalizado (média geral = 100)")
-            st.pyplot(graficos.barras_verticais(t_dia, "dia_semana", "indice_media_100", "", "Índice (média = 100)", color="#1E7BC4", ref_line=100.0, ref_label="Média"), width="stretch")
+            st.pyplot(graficos.barras_verticais(t_dia, "dia_semana", "indice_media_100", "", "Índice (média = 100)", color="#4C91B8", ref_line=100.0, ref_label="Média"), width="stretch")
             explicar(
                 "Nível médio de vendas em cada dia da semana.",
                 "Dia da semana.", "Índice (100 = média geral).",
@@ -556,7 +556,7 @@ def main() -> None:
             )
         with c2, st.container(border=True):
             card("Sazonalidade mensal", "Índice normalizado (média geral = 100)")
-            st.pyplot(graficos.barras_verticais(t_mes, "mes", "indice_media_100", "", "Índice (média = 100)", color="#0B4F8A", ref_line=100.0, ref_label="Média"), width="stretch")
+            st.pyplot(graficos.barras_verticais(t_mes, "mes", "indice_media_100", "", "Índice (média = 100)", color="#D98E5A", ref_line=100.0, ref_label="Média"), width="stretch")
             explicar(
                 "Nível médio de vendas por mês.",
                 "Mês.", "Índice (100 = média geral).",
@@ -765,7 +765,7 @@ def main() -> None:
             )
         with c6, st.container(border=True):
             card("Importância por permutação (top 12 atributos)", "Aumento do RMSE quando o atributo é embaralhado")
-            st.pyplot(graficos.barras_horizontais(t_importancia.head(12), "rotulo", "aumento_rmse_medio", "", "Aumento médio do RMSE", top_n=12, color="#0B4F8A"), width="stretch")
+            st.pyplot(graficos.barras_horizontais(t_importancia.head(12), "rotulo", "aumento_rmse_medio", "", "Aumento médio do RMSE", top_n=12, color=None), width="stretch")
             explicar(
                 "Mede quanto o erro piora quando os valores de um atributo são permutados.",
                 "Aumento médio do RMSE.", "Atributo do modelo.",
