@@ -1,0 +1,63 @@
+{
+  "fonte": "Kaggle - Store Sales Time Series Forecasting (Corporación Favorita)",
+  "observacao": "Verificado localmente. Licença Kaggle: 'Subject to Competition Rules' e 'Competition Use and Academic, Non-Commercial Use Only'; uso académico e não comercial, sujeito às regras da competição (https://www.kaggle.com/competitions/store-sales-time-series-forecasting/rules).",
+  "ficheiros": [
+    {
+      "ficheiro": "train.csv",
+      "tamanho_bytes": 121800373,
+      "tamanho_mb": 116.158,
+      "sha256": "99a1b7f4241821df10fa71f23abdd71c634f71f901e3cab1400c0f0c583f862c",
+      "linhas": 3000888,
+      "colunas": 6
+    },
+    {
+      "ficheiro": "test.csv",
+      "tamanho_bytes": 1022269,
+      "tamanho_mb": 0.975,
+      "sha256": "087ec1ecec76dbba9ea2adb48b8b2fd527c7c59adb82b0dfb9f6f82739400d26",
+      "linhas": 28512,
+      "colunas": 5
+    },
+    {
+      "ficheiro": "stores.csv",
+      "tamanho_bytes": 1387,
+      "tamanho_mb": 0.001,
+      "sha256": "af503b2bce11d7906d249f81cc0598f10e2addcc9f6c59aa2d95c9f2652c296b",
+      "linhas": 54,
+      "colunas": 5
+    },
+    {
+      "ficheiro": "transactions.csv",
+      "tamanho_bytes": 1552637,
+      "tamanho_mb": 1.481,
+      "sha256": "e116384a6981af74932832436aa2f6a43121f77ca81accc44e3a5160158ca03c",
+      "linhas": 83488,
+      "colunas": 3
+    },
+    {
+      "ficheiro": "holidays_events.csv",
+      "tamanho_bytes": 22309,
+      "tamanho_mb": 0.021,
+      "sha256": "81a183d6c4d691b57f84a0fde6bbf734a5b3c36a74b97378bf33a592648e2999",
+      "linhas": 350,
+      "colunas": 6
+    },
+    {
+      "ficheiro": "oil.csv",
+      "tamanho_bytes": 20580,
+      "tamanho_mb": 0.02,
+      "sha256": "944b23b857580f9d804399346fd3ed69bffcb7facfd98c55fdb408b8d057cca7",
+      "linhas": 1218,
+      "colunas": 2
+    },
+    {
+      "ficheiro": "sample_submission.csv",
+      "tamanho_bytes": 342153,
+      "tamanho_mb": 0.326,
+      "sha256": "17505ec561d9bc64a3c10c3eb00474becf162d9053cebf014a58a6c82ed530c4",
+      "linhas": 28512,
+      "colunas": 2,
+      "utilizacao": "Verificação estrutural em scripts/01_auditoria.py; não usado no treino nem nas previsões."
+    }
+  ]
+}

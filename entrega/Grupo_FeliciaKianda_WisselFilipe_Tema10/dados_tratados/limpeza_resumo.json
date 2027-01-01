@@ -1,0 +1,29 @@
+{
+  "linhas_train_originais": 3000888,
+  "linhas_loja_familia_dia_observadas_no_painel": 55572,
+  "linhas_familia_dia_imputadas_encerramento": 132,
+  "linhas_painel_final": 55704,
+  "datas_calendario_historico": 1688,
+  "datas_encerramento_completadas": [
+    "2013-12-25",
+    "2014-12-25",
+    "2015-12-25",
+    "2016-12-25"
+  ],
+  "vendas_zero_loja_familia_originais": 939130,
+  "vendas_zero_loja_familia_pct": 31.29506999261552,
+  "vendas_zero_painel_agregado": 8201,
+  "vendas_zero_painel_agregado_pct": 14.722461582651155,
+  "vendas_negativas": 0,
+  "vendas_fraccionarias_originais": 462113,
+  "ausentes_em_sales_no_painel": 0,
+  "valores_ausentes_finais_painel": 231,
+  "ausentes_por_coluna_painel": {
+    "transactions_total": 198,
+    "oil_price_ffill": 33
+  },
+  "explicacao_ausentes_exogenos": "transactions_total fica NaN nos 6 dias ausentes de transactions.csv (com transactions_observed_flag=0), nunca preenchido com zero; o modelo usa apenas lags/imputação dentro do Pipeline.",
+  "unidade_analise_modelacao": "date x family (soma das 54 lojas da cadeia)",
+  "variavel_alvo": "sales (unidades vendidas por família por dia na cadeia)",
+  "duracao_segundos": 10.53
+}

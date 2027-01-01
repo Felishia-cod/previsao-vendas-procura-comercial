@@ -1,0 +1,31 @@
+atributo,rotulo,aumento_rmse_medio,aumento_rmse_desvio
+family,Família de produtos,70709.22506053424,735.176276864499
+lag_7,Vendas há 7 dias (t-7),32362.148150346,297.7113342647688
+rmean_28,Média 28d passada,2192.8776472637583,126.59917491397748
+lag_14,Vendas há 14 dias (t-14),1767.554783776485,106.00044388556223
+day,Dia do mês,1704.0357302623518,140.23648772507764
+lag_28,Vendas há 28 dias (t-28),1343.4163741493885,8.22381413378736
+rmean_7,Média 7d passada,1154.3732915460157,112.63932459957498
+lag_21,Vendas há 21 dias (t-21),901.39316978126,32.662568281747255
+rstd_28,Desvio padrão 28d passada,203.54553440363924,60.75775710005125
+dow_sin,Seno dia da semana,195.63290264478852,39.05760744374303
+oil_price,Último preço do petróleo disponível (t-7),133.14902153965085,76.08687022361678
+promo_ratio,Rácio promoção actual vs. média 28d,131.6663056377576,76.39839604537727
+nonwork_store_share,Fracção de lojas em feriado,105.14387887310514,37.41778649742179
+is_weekend,Fim de semana,57.79885760472589,17.255301277989666
+doy_sin,Seno dia do ano,36.86967794769189,17.830563322743902
+national_nonwork,Feriado nacional efectivo,25.636179922241357,9.609195727837644
+oil_age_days,Dias desde última cotação do petróleo,13.786914656705813,24.77055750068571
+dow_cos,Cosseno dia da semana,10.532043360886746,8.818298694094494
+is_payday,Dia de pagamento (15/fim do mês),1.8714150575693569,1.978305581924741
+workday_compensation,Domingo/feriado de recuperação (Work Day),7.275957614183426e-13,6.80603513824088e-13
+cyber_monday_flag,Cyber Monday,3.637978807091713e-13,9.275062463698823e-13
+event_flag,Evento no calendário Kaggle,1.818989403545857e-13,3.637978807091714e-13
+mothers_day_flag,Dia da Mãe,0.0,0.0
+black_friday_flag,Black Friday,0.0,0.0
+year,Ano,-1.818989403545857e-13,3.637978807091714e-13
+promo_roll28,Média 28d de promoção,-13.616142357224998,18.686768783622128
+promo_items,Itens em promoção no alvo,-31.969331391671403,39.03411485595637
+promo_store_share,Fracção de lojas com promoção,-42.9841421736719,72.9468609315501
+transactions_lag7,Transações na data de origem (t-7),-49.11862252988722,20.66963176427825
+doy_cos,Cosseno dia do ano,-82.35761472825433,65.01102496777834

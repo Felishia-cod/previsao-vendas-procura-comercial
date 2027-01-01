@@ -1,0 +1,563 @@
+{
+  "duracao_total_segundos": 677.03,
+  "dataset_modelacao": {
+    "linhas_rotuladas_iniciais": 55704,
+    "linhas_removidas_warmup": 1122,
+    "justificativa_warmup": "Período inicial sem 28 dias completos de histórico anterior a t-7; removido apenas da matriz de modelação, não da EDA nem do painel auditado.",
+    "linhas_finais_modelacao": 54582,
+    "primeira_data_modelacao": "2013-02-04",
+    "ultima_data_rotulada_modelacao": "2017-08-15",
+    "n_features_numericas_entrada": 29,
+    "n_features_numericas_apos_derivacao": 30,
+    "n_familias_one_hot": 33
+  },
+  "cv": {
+    "modelo_seleccionado": "RandomForest",
+    "config_seleccionada": "RandomForest_C1",
+    "params": {
+      "max_depth": 18,
+      "max_features": 0.6,
+      "min_samples_leaf": 10,
+      "n_estimators": 200
+    },
+    "criterio_seleccao": "Menor média de RMSE nas 5 folds walk-forward (dados <= 2016-12-31; embargo de 7 dias)",
+    "janela_oof_inicio": "2015-10-01",
+    "janela_oof_fim": "2016-12-31",
+    "metricas_oof_modelo": {
+      "n": 15114,
+      "MAE": 2589.6862567994617,
+      "RMSE": 11287.842101462125,
+      "R2": 0.9563946422806294,
+      "WAPE_pct": 10.794950576721032,
+      "sMAPE_pct": 22.19957450391844,
+      "MAPE_pos_pct": 56.15354114386678,
+      "MAPE_pos_cobertura_pct": 96.56609765780071,
+      "Bias_pct": -0.06911656037193427,
+      "zero_real_pct": 3.4339023421992856
+    },
+    "metricas_oof_baseline": {
+      "n": 15114,
+      "MAE": 3774.311071154757,
+      "RMSE": 14665.37731137675,
+      "R2": 0.9263954801156894,
+      "WAPE_pct": 15.732987487310776,
+      "sMAPE_pct": 20.126126004663007,
+      "MAPE_pos_pct": 55.261095087465186,
+      "MAPE_pos_cobertura_pct": 96.56609765780071,
+      "Bias_pct": -0.2454661131131847,
+      "zero_real_pct": 3.4339023421992856
+    }
+  },
+  "cv_melhores_por_modelo": [
+    {
+      "tipo": "Supervisionado",
+      "modelo": "RandomForest",
+      "config_id": "RandomForest_C1",
+      "params_json": "{\"max_depth\": 18, \"max_features\": 0.6, \"min_samples_leaf\": 10, \"n_estimators\": 200}",
+      "media_RMSE_folds": 10549.157151502113,
+      "desvio_RMSE_folds": 4046.171489539274,
+      "media_WAPE_folds_pct": 10.744436598490628,
+      "MAE_oof": 2589.6862567994617,
+      "RMSE_oof": 11287.842101462125,
+      "R2_oof": 0.9563946422806294,
+      "WAPE_oof_pct": 10.794950576721032,
+      "sMAPE_oof_pct": 22.19957450391844,
+      "tempo_total_fit_s": 145.113
+    },
+    {
+      "tipo": "Supervisionado",
+      "modelo": "HistGradientBoosting",
+      "config_id": "HistGradientBoosting_C1",
+      "params_json": "{\"l2_regularization\": 1.0, \"learning_rate\": 0.05, \"max_iter\": 250, \"max_leaf_nodes\": 31, \"min_samples_leaf\": 80}",
+      "media_RMSE_folds": 10678.647824238495,
+      "desvio_RMSE_folds": 4036.5020486906096,
+      "media_WAPE_folds_pct": 11.61972489939302,
+      "MAE_oof": 2788.5918927596244,
+      "RMSE_oof": 11400.309114769796,
+      "R2_oof": 0.9555213848850415,
+      "WAPE_oof_pct": 11.624076693440232,
+      "sMAPE_oof_pct": 21.448163022985234,
+      "tempo_total_fit_s": 35.238
+    },
+    {
+      "tipo": "Supervisionado",
+      "modelo": "Ridge",
+      "config_id": "Ridge_C3",
+      "params_json": "{\"alpha\": 100.0}",
+      "media_RMSE_folds": 13054.749756253133,
+      "desvio_RMSE_folds": 3550.9649621433937,
+      "media_WAPE_folds_pct": 15.608663621279522,
+      "MAE_oof": 3760.346342889839,
+      "RMSE_oof": 13521.922811603617,
+      "R2_oof": 0.9374258574594293,
+      "WAPE_oof_pct": 15.674776361912352,
+      "sMAPE_oof_pct": 26.068274558888255,
+      "tempo_total_fit_s": 2.3360000000000003
+    }
+  ],
+  "cv_n_configuracoes_avaliadas_supervisionadas": 8,
+  "cv_n_folds": 5,
+  "splits_finais": {
+    "treino_final_alvo_ate": "2016-12-31",
+    "n_treino_final": 47091,
+    "calibracao_alvo_inicio": "2017-01-07",
+    "calibracao_alvo_fim": "2017-04-30",
+    "n_calibracao": 3762,
+    "teste_alvo_inicio": "2017-05-08",
+    "teste_alvo_fim": "2017-08-15",
+    "n_teste": 3300,
+    "n_dias_teste": 100,
+    "explicacao_alinhamento": "Para um alvo no dia t, as features usam vendas até t-7. Na calibração (a partir de 07/01/2017), a origem inicial é 31/12/2016, quando todos os rótulos de treino já eram conhecidos. O teste começa a 08/05/2017 (origem 01/05/2017), depois de todos os resultados de calibração até 30/04 já estarem observados."
+  },
+  "teste_modelo_seleccionado": {
+    "metodo": "RandomForest",
+    "tipo": "Modelo supervisionado",
+    "seleccionado_pela_validacao": true,
+    "n": 3300,
+    "MAE": 1843.122505276517,
+    "RMSE": 5759.007627944082,
+    "R2": 0.9900426569715639,
+    "WAPE_pct": 7.144141801281252,
+    "sMAPE_pct": 15.667997665903103,
+    "MAPE_pos_pct": 16.307448061893517,
+    "MAPE_pos_cobertura_pct": 99.3030303030303,
+    "Bias_pct": 0.9258579464480002,
+    "zero_real_pct": 0.6969696969696969
+  },
+  "teste_baseline_sazonal": {
+    "metodo": "Baseline_Sazonal_7",
+    "tipo": "Baseline",
+    "seleccionado_pela_validacao": false,
+    "n": 3300,
+    "MAE": 3289.808224877636,
+    "RMSE": 10740.436086909309,
+    "R2": 0.9653668501964312,
+    "WAPE_pct": 12.7516518246958,
+    "sMAPE_pct": 18.98355515846248,
+    "MAPE_pos_pct": 19.76781317633974,
+    "MAPE_pos_cobertura_pct": 99.3030303030303,
+    "Bias_pct": 1.7721651792556716,
+    "zero_real_pct": 0.6969696969696969
+  },
+  "teste_ganho_vs_baseline_sazonal": {
+    "reducao_RMSE_pct": 46.38013222793352,
+    "reducao_WAPE_pct": 43.9747736254422,
+    "reducao_MAE_pct": 43.97477362544221
+  },
+  "bootstrap_RMSE_modelo_menos_baseline": {
+    "metrica": "RMSE(modelo) - RMSE(baseline sazonal)",
+    "diferenca_pontual": -4981.428458965227,
+    "media_bootstrap": -4954.123950561083,
+    "ic95_inferior": -6695.673917811454,
+    "ic95_superior": -3466.825861433815,
+    "probabilidade_modelo_melhor_pct": 100.0,
+    "repeticoes": 2000,
+    "bloco": "data (todas as famílias da mesma data sorteadas em conjunto)",
+    "n_datas_blocos": 100
+  },
+  "intervalos": {
+    "alpha": 0.1,
+    "nivel_nominal_pct": 90.0,
+    "metodo": "Split conformal não paramétrico com quantil por família calculado nos resíduos absolutos de calibração e correcção de posto ceil((n+1)*(1-alpha))/n.",
+    "metricas_por_familia_global_teste": {
+      "cobertura_pct": 94.18181818181817,
+      "largura_media": 11665.342659937505,
+      "largura_mediana": 960.2396276209645,
+      "interval_score_medio": 13663.2376941157
+    },
+    "metricas_intervalo_global_teste": {
+      "cobertura_pct": 91.30303030303031,
+      "largura_media": 7614.317815813222,
+      "largura_mediana": 6647.1045356496525,
+      "interval_score_medio": 25578.400441161397
+    },
+    "cobertura_min_familia_pct": 76.0,
+    "cobertura_max_familia_pct": 100.0,
+    "familias_com_cobertura_abaixo_85_pct": 4
+  },
+  "comparacao_intervalos_por_grupo": [
+    {
+      "tipo_intervalo": "Quantil global",
+      "grupo": "Todos",
+      "cobertura_pct": 91.30303030303031,
+      "largura_media": 7614.317815813222,
+      "largura_mediana": 6647.1045356496525,
+      "interval_score_medio": 25578.400441161397
+    },
+    {
+      "tipo_intervalo": "Quantil global",
+      "grupo": "Q1 (menor volume)",
+      "cobertura_pct": 99.8888888888889,
+      "largura_media": 5274.922016409369,
+      "largura_mediana": 5162.996278921379,
+      "interval_score_medio": 5298.56132306135
+    },
+    {
+      "tipo_intervalo": "Quantil global",
+      "grupo": "Q2",
+      "cobertura_pct": 100.0,
+      "largura_media": 5999.902805937324,
+      "largura_mediana": 5718.498518952516,
+      "interval_score_medio": 5999.902805937324
+    },
+    {
+      "tipo_intervalo": "Quantil global",
+      "grupo": "Q3",
+      "cobertura_pct": 98.75,
+      "largura_media": 9420.662668322884,
+      "largura_mediana": 10054.208247508795,
+      "interval_score_medio": 9738.11498830488
+    },
+    {
+      "tipo_intervalo": "Quantil global",
+      "grupo": "Q4 (maior volume)",
+      "cobertura_pct": 65.5,
+      "largura_media": 10054.208247508795,
+      "largura_mediana": 10054.208247508795,
+      "interval_score_medio": 83812.00253710455
+    },
+    {
+      "tipo_intervalo": "Quantil por família",
+      "grupo": "Todos",
+      "cobertura_pct": 94.18181818181817,
+      "largura_media": 11665.342659937505,
+      "largura_mediana": 960.2396276209645,
+      "interval_score_medio": 13663.2376941157
+    },
+    {
+      "tipo_intervalo": "Quantil por família",
+      "grupo": "Q1 (menor volume)",
+      "cobertura_pct": 93.33333333333333,
+      "largura_media": 291.17607778859707,
+      "largura_mediana": 213.06345081270206,
+      "interval_score_medio": 1114.3350778053757
+    },
+    {
+      "tipo_intervalo": "Quantil por família",
+      "grupo": "Q2",
+      "cobertura_pct": 92.0,
+      "largura_media": 640.5688969835828,
+      "largura_mediana": 448.87357159430326,
+      "interval_score_medio": 928.6270434971282
+    },
+    {
+      "tipo_intervalo": "Quantil por família",
+      "grupo": "Q3",
+      "cobertura_pct": 96.5,
+      "largura_media": 5772.009383976955,
+      "largura_mediana": 5863.405996492705,
+      "interval_score_medio": 6432.918415350502
+    },
+    {
+      "tipo_intervalo": "Quantil por família",
+      "grupo": "Q4 (maior volume)",
+      "cobertura_pct": 95.0,
+      "largura_media": 41379.3871037695,
+      "largura_mediana": 24400.79656475831,
+      "interval_score_medio": 47745.68306684859
+    }
+  ],
+  "familias_melhoram_baseline_RMSE": 30,
+  "familias_total": 33,
+  "familias_piores_RMSE_rel_baseline_top5": [
+    {
+      "family": "SCHOOL AND OFFICE SUPPLIES",
+      "media_vendas_reais": 662.55,
+      "MAE_modelo": 397.18094521021254,
+      "RMSE_modelo": 932.9567731166564,
+      "WAPE_modelo_pct": 59.94731646067656,
+      "RMSE_baseline": 826.155039928947,
+      "WAPE_baseline_pct": 53.63670666364803,
+      "reducao_RMSE_vs_baseline_pct": -12.927565411559417,
+      "reducao_WAPE_vs_baseline_pct": -11.765468444216598
+    },
+    {
+      "family": "BOOKS",
+      "media_vendas_reais": 2.24,
+      "MAE_modelo": 2.266424336570737,
+      "RMSE_modelo": 2.8836010611272584,
+      "WAPE_modelo_pct": 101.17965788262218,
+      "RMSE_baseline": 2.7440845468024486,
+      "WAPE_baseline_pct": 85.26785714285714,
+      "reducao_RMSE_vs_baseline_pct": -5.084264422077722,
+      "reducao_WAPE_vs_baseline_pct": -18.66096002988151
+    },
+    {
+      "family": "FROZEN FOODS",
+      "media_vendas_reais": 7294.172269829999,
+      "MAE_modelo": 720.5357285213898,
+      "RMSE_modelo": 1078.3676499956825,
+      "WAPE_modelo_pct": 9.878238432915197,
+      "RMSE_baseline": 1078.3488219707663,
+      "WAPE_baseline_pct": 10.754140034566007,
+      "reducao_RMSE_vs_baseline_pct": -0.0017460050526052484,
+      "reducao_WAPE_vs_baseline_pct": 8.144785160277646
+    },
+    {
+      "family": "CELEBRATION",
+      "media_vendas_reais": 725.02,
+      "MAE_modelo": 64.1803000700706,
+      "RMSE_modelo": 85.81302491543525,
+      "WAPE_modelo_pct": 8.85221098315503,
+      "RMSE_baseline": 101.55771757970932,
+      "WAPE_baseline_pct": 11.432788061019005,
+      "reducao_RMSE_vs_baseline_pct": 15.503196644722328,
+      "reducao_WAPE_vs_baseline_pct": 22.57172147415779
+    },
+    {
+      "family": "GROCERY II",
+      "media_vendas_reais": 1661.68,
+      "MAE_modelo": 203.8212876121101,
+      "RMSE_modelo": 299.22884008254067,
+      "WAPE_modelo_pct": 12.265977060090396,
+      "RMSE_baseline": 357.6973021983811,
+      "WAPE_baseline_pct": 15.918829136777237,
+      "reducao_RMSE_vs_baseline_pct": 16.345793428269552,
+      "reducao_WAPE_vs_baseline_pct": 22.946738389494136
+    }
+  ],
+  "familias_melhores_RMSE_rel_baseline_top5": [
+    {
+      "family": "GROCERY I",
+      "media_vendas_reais": 251525.06704,
+      "MAE_modelo": 15701.051795415598,
+      "RMSE_modelo": 21225.6440775503,
+      "WAPE_modelo_pct": 6.242340765550283,
+      "RMSE_baseline": 45808.19921784009,
+      "WAPE_baseline_pct": 13.639548083111805,
+      "reducao_RMSE_vs_baseline_pct": 53.66409411421715,
+      "reducao_WAPE_vs_baseline_pct": 54.23352205283535
+    },
+    {
+      "family": "DELI",
+      "media_vendas_reais": 17035.490820159997,
+      "MAE_modelo": 931.989417643909,
+      "RMSE_modelo": 1295.302985613719,
+      "WAPE_modelo_pct": 5.4708691841210815,
+      "RMSE_baseline": 2792.499586842219,
+      "WAPE_baseline_pct": 11.906310723608197,
+      "reducao_RMSE_vs_baseline_pct": 53.614926508244956,
+      "reducao_WAPE_vs_baseline_pct": 54.0506768963011
+    },
+    {
+      "family": "MEATS",
+      "media_vendas_reais": 20335.08907612,
+      "MAE_modelo": 926.2108150306091,
+      "RMSE_modelo": 1241.9628626308986,
+      "WAPE_modelo_pct": 4.554741863010974,
+      "RMSE_baseline": 2653.2387767108667,
+      "WAPE_baseline_pct": 10.254671456830824,
+      "reducao_RMSE_vs_baseline_pct": 53.19068628378335,
+      "reducao_WAPE_vs_baseline_pct": 55.58373681511779
+    },
+    {
+      "family": "PERSONAL CARE",
+      "media_vendas_reais": 16880.39,
+      "MAE_modelo": 1809.0223481159019,
+      "RMSE_modelo": 2409.494690780001,
+      "WAPE_modelo_pct": 10.71670943690224,
+      "RMSE_baseline": 4696.303184420699,
+      "WAPE_baseline_pct": 20.89311917556407,
+      "reducao_RMSE_vs_baseline_pct": 48.69380029012718,
+      "reducao_WAPE_vs_baseline_pct": 48.70699129770837
+    },
+    {
+      "family": "BREAD/BAKERY",
+      "media_vendas_reais": 29785.9105149,
+      "MAE_modelo": 1300.6994331115766,
+      "RMSE_modelo": 1927.1737518268244,
+      "WAPE_modelo_pct": 4.366827841173159,
+      "RMSE_baseline": 3611.156052058521,
+      "WAPE_baseline_pct": 8.836736530459008,
+      "reducao_RMSE_vs_baseline_pct": 46.63277565287579,
+      "reducao_WAPE_vs_baseline_pct": 50.583251790733975
+    }
+  ],
+  "erro_por_promocao": {
+    "Com promoção (promo_items > 0)": {
+      "n": 2342,
+      "modelo": {
+        "n": 2342,
+        "MAE": 2565.2120961954856,
+        "RMSE": 6834.734424845177,
+        "R2": 0.9892136670309295,
+        "WAPE_pct": 7.13280291619738,
+        "sMAPE_pct": 10.60121462694447,
+        "MAPE_pos_pct": 10.37239119540796,
+        "MAPE_pos_cobertura_pct": 100.0,
+        "Bias_pct": 0.9476252241251135,
+        "zero_real_pct": 0.0
+      },
+      "baseline": {
+        "n": 2342,
+        "MAE": 4579.327507200426,
+        "RMSE": 12742.29290807548,
+        "R2": 0.9625091141095512,
+        "WAPE_pct": 12.733231940557992,
+        "sMAPE_pct": 14.467153177556005,
+        "MAPE_pos_pct": 14.832379369643956,
+        "MAPE_pos_cobertura_pct": 100.0,
+        "Bias_pct": 1.7253542940027906,
+        "zero_real_pct": 0.0
+      }
+    },
+    "Sem promoção (promo_items == 0)": {
+      "n": 958,
+      "modelo": {
+        "n": 958,
+        "MAE": 77.84711703828738,
+        "RMSE": 217.0175145426997,
+        "R2": 0.9970801216969221,
+        "WAPE_pct": 8.193383493596292,
+        "sMAPE_pct": 28.054642631708028,
+        "MAPE_pos_pct": 31.173654672919383,
+        "MAPE_pos_cobertura_pct": 97.59916492693111,
+        "Bias_pct": -1.0883731792832065,
+        "zero_real_pct": 2.4008350730688934
+      },
+      "baseline": {
+        "n": 958,
+        "MAE": 137.35085619290186,
+        "RMSE": 659.5637640607025,
+        "R2": 0.9730295150158353,
+        "WAPE_pct": 14.456132491184647,
+        "sMAPE_pct": 30.02469653558458,
+        "MAPE_pos_pct": 32.13015111781732,
+        "MAPE_pos_cobertura_pct": 97.59916492693111,
+        "Bias_pct": 6.103802028751182,
+        "zero_real_pct": 2.4008350730688934
+      }
+    }
+  },
+  "stress_terramoto_F3": {
+    "periodo": "2016-04-16 a 2016-05-15 (dentro da fold de validação F3_2016Q2)",
+    "modelo_na_janela": {
+      "n": 990,
+      "MAE": 5761.594190669971,
+      "RMSE": 27253.93610104788,
+      "R2": 0.8201143758536915,
+      "WAPE_pct": 21.450480062470202,
+      "sMAPE_pct": 23.89897504557148,
+      "MAPE_pos_pct": 18.686976640223275,
+      "MAPE_pos_cobertura_pct": 96.56565656565657,
+      "Bias_pct": -1.1431012127489755,
+      "zero_real_pct": 3.4343434343434343
+    },
+    "baseline_na_janela": {
+      "n": 990,
+      "MAE": 7581.27225808505,
+      "RMSE": 31504.130368704096,
+      "R2": 0.7596340297088753,
+      "WAPE_pct": 28.225162001786487,
+      "sMAPE_pct": 23.473967249760282,
+      "MAPE_pos_pct": 25.036435348073937,
+      "MAPE_pos_cobertura_pct": 96.56565656565657,
+      "Bias_pct": -1.2217636254372184,
+      "zero_real_pct": 3.4343434343434343
+    },
+    "modelo_fora_da_janela_F3": {
+      "n": 2013,
+      "MAE": 2060.729000203673,
+      "RMSE": 7173.538046947501,
+      "R2": 0.9803028242978585,
+      "WAPE_pct": 8.947844743746435,
+      "sMAPE_pct": 20.01708991199191,
+      "MAPE_pos_pct": 15.907074265765559,
+      "MAPE_pos_cobertura_pct": 96.82066567312468,
+      "Bias_pct": 0.8590620125029749,
+      "zero_real_pct": 3.1793343268753107
+    }
+  },
+  "top10_importancia_permutacao": [
+    {
+      "atributo": "family",
+      "rotulo": "Família de produtos",
+      "aumento_rmse_medio": 70709.22506053424,
+      "aumento_rmse_desvio": 735.176276864499
+    },
+    {
+      "atributo": "lag_7",
+      "rotulo": "lag_7",
+      "aumento_rmse_medio": 32362.148150346,
+      "aumento_rmse_desvio": 297.7113342647688
+    },
+    {
+      "atributo": "rmean_28",
+      "rotulo": "rmean_28",
+      "aumento_rmse_medio": 2192.8776472637583,
+      "aumento_rmse_desvio": 126.59917491397749
+    },
+    {
+      "atributo": "lag_14",
+      "rotulo": "lag_14",
+      "aumento_rmse_medio": 1767.554783776485,
+      "aumento_rmse_desvio": 106.00044388556223
+    },
+    {
+      "atributo": "day",
+      "rotulo": "Dia do mês",
+      "aumento_rmse_medio": 1704.0357302623518,
+      "aumento_rmse_desvio": 140.23648772507764
+    },
+    {
+      "atributo": "lag_28",
+      "rotulo": "lag_28",
+      "aumento_rmse_medio": 1343.4163741493885,
+      "aumento_rmse_desvio": 8.22381413378736
+    },
+    {
+      "atributo": "rmean_7",
+      "rotulo": "rmean_7",
+      "aumento_rmse_medio": 1154.3732915460155,
+      "aumento_rmse_desvio": 112.63932459957498
+    },
+    {
+      "atributo": "lag_21",
+      "rotulo": "lag_21",
+      "aumento_rmse_medio": 901.3931697812601,
+      "aumento_rmse_desvio": 32.662568281747255
+    },
+    {
+      "atributo": "rstd_28",
+      "rotulo": "rstd_28",
+      "aumento_rmse_medio": 203.54553440363924,
+      "aumento_rmse_desvio": 60.75775710005125
+    },
+    {
+      "atributo": "dow_sin",
+      "rotulo": "Seno dia da semana",
+      "aumento_rmse_medio": 195.63290264478854,
+      "aumento_rmse_desvio": 39.05760744374303
+    }
+  ],
+  "previsao_futura_totais_por_dia": [
+    {
+      "date": "2017-08-16",
+      "previsao": 773306.1559069921
+    },
+    {
+      "date": "2017-08-17",
+      "previsao": 674185.1923451807
+    },
+    {
+      "date": "2017-08-18",
+      "previsao": 806179.2999489275
+    },
+    {
+      "date": "2017-08-19",
+      "previsao": 883759.4879536503
+    },
+    {
+      "date": "2017-08-20",
+      "previsao": 968640.531673172
+    },
+    {
+      "date": "2017-08-21",
+      "previsao": 777514.2341647466
+    },
+    {
+      "date": "2017-08-22",
+      "previsao": 724560.386207465
+    }
+  ]
+}

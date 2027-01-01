@@ -1,0 +1,117 @@
+{
+  "duracao_segundos": 22.07,
+  "total_vendas_cadeia": 1073644952.2030686,
+  "media_diaria_vendas_cadeia": 637556.3849186868,
+  "autocorrelacao_vendas_totais": {
+    "lag_1": 0.7341867672440311,
+    "lag_7": 0.8332463245691988,
+    "lag_14": 0.7997215051371476,
+    "lag_28": 0.7659732557909221,
+    "lag_364": 0.6842711131670366
+  },
+  "dia_semana_mais_vendas": {
+    "dia": "Domingo",
+    "media": 825218.1215793845,
+    "indice": 129.43203941824174
+  },
+  "dia_semana_menos_vendas": {
+    "dia": "Quinta",
+    "media": 505269.20111454,
+    "indice": 79.24937837079415
+  },
+  "mes_mais_vendas": {
+    "mes": "Dez",
+    "media": 808565.33970803,
+    "indice": 126.19201272900493
+  },
+  "mes_menos_vendas": {
+    "mes": "Fev",
+    "media": 571895.2442250773,
+    "indice": 89.25513918883557
+  },
+  "top5_familias_participacao_pct": 78.71605057410194,
+  "top10_familias_participacao_pct": 93.040971639054,
+  "familia_maior_volume": "GROCERY I",
+  "participacao_familia_maior_volume_pct": 31.990345987398417,
+  "zeros_loja_familia_pct": 31.29506999261552,
+  "zeros_cadeia_familia_pct": 14.722461582651155,
+  "promocoes": {
+    "familias_com_amostra_suficiente": 32,
+    "mediana_lift_associativo_pct": 43.81490009910763,
+    "media_lift_associativo_pct": 177.05647726083902,
+    "pct_familias_lift_positivo": 100.0,
+    "mediana_correlacao_spearman": 0.44331123431325736,
+    "spearman_familia_maior_volume": 0.601751697580787
+  },
+  "terramoto": {
+    "data_inicio": "2016-04-16",
+    "descricao": "Terremoto Manabi",
+    "media_diaria_6_semanas_pre": 759780.8496954952,
+    "variacao_primeira_semana_pct": 42.00580452137146,
+    "variacao_4_semanas_pos_vs_pre_pct": 15.579271874714372,
+    "variacao_semana_2_pct": 18.688863166334514,
+    "min_variacao_semanas_0_7_pct": -0.25355796778900874,
+    "max_variacao_semanas_0_7_pct": 42.00580452137146,
+    "regressao_vs_4_semanas_pos": 118368.32422607625,
+    "nota_interpretacao": "Há pico de compras na semana imediatamente após o sismo, seguido de regresso próximo da média prévia com oscilações (incluindo novo pico na semana 2). A janela também contém o Dia da Mãe (08/05/2016) e outras campanhas, logo a variação não mede apenas o choque físico."
+  },
+  "correlacoes_spearman": {
+    "Vendas totais | Transações": 0.7335251304416291,
+    "Vendas totais | Petróleo (ffill)": -0.6048736784756564,
+    "Vendas totais | Promoções": 0.7022082190307906,
+    "Vendas totais | Fer. não nac./lojas": 0.060463003747865625,
+    "Vendas totais | Dia da semana": 0.2722875874510933,
+    "Transações | Petróleo (ffill)": -0.269657826674271,
+    "Transações | Promoções": 0.28296212107060226,
+    "Transações | Fer. não nac./lojas": 0.11191075007696052,
+    "Transações | Dia da semana": 0.5089798649026812,
+    "Petróleo (ffill) | Promoções": -0.6927792320472271,
+    "Petróleo (ffill) | Fer. não nac./lojas": -0.004946459711586043,
+    "Petróleo (ffill) | Dia da semana": 0.0015452325505182932,
+    "Promoções | Fer. não nac./lojas": 0.014421074975528008,
+    "Promoções | Dia da semana": -0.0036588707696210603,
+    "Fer. não nac./lojas | Dia da semana": -0.011690875225425805
+  },
+  "lojas_por_tipo": [
+    {
+      "type": "A",
+      "n_lojas": 9,
+      "vendas_totais": 353043841.802656,
+      "zero_pct_medio": 27.840559194478438,
+      "vendas_medias_por_loja_dia": 23293.998535408813,
+      "participacao_pct": 32.88273661402001
+    },
+    {
+      "type": "B",
+      "n_lojas": 8,
+      "vendas_totais": 145260635.1333329,
+      "zero_pct_medio": 33.300493054056,
+      "vendas_medias_por_loja_dia": 10782.410565122693,
+      "participacao_pct": 13.529671502228457
+    },
+    {
+      "type": "C",
+      "n_lojas": 15,
+      "vendas_totais": 164434742.5648542,
+      "zero_pct_medio": 35.96043571102953,
+      "vendas_medias_por_loja_dia": 6509.688937642684,
+      "participacao_pct": 15.315560533064671
+    },
+    {
+      "type": "D",
+      "n_lojas": 18,
+      "vendas_totais": 351083296.8637279,
+      "zero_pct_medio": 26.676603725297312,
+      "vendas_medias_por_loja_dia": 11582.320429655843,
+      "participacao_pct": 32.700130163451306
+    },
+    {
+      "type": "E",
+      "n_lojas": 4,
+      "vendas_totais": 59822435.8384975,
+      "zero_pct_medio": 38.34484992442237,
+      "vendas_medias_por_loja_dia": 8881.002945145116,
+      "participacao_pct": 5.571901187235566
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "gerado_em": "2026-12-28",
+  "duracao_segundos": 21.91,
+  "ambiente": {
+    "python": "3.14.4",
+    "sistema_operativo": "Windows-11-10.0.26300-SP0",
+    "cpu_logicos": 8,
+    "pacotes": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "joblib": "1.5.3",
+      "reportlab": "5.2.0",
+      "streamlit": "1.69.0",
+      "python-pptx": "1.0.2",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0"
+    },
+    "semente_aleatoria": 42,
+    "ram_gb": 15.34
+  },
+  "dimensao_painel_original": {
+    "linhas_train": 3000888,
+    "lojas": 54,
+    "familias": 33,
+    "combinacoes_loja_familia": 1782,
+    "datas_presentes": 1684,
+    "dias_calendario_completos": 1688,
+    "datas_ausentes": [
+      "2013-12-25",
+      "2014-12-25",
+      "2015-12-25",
+      "2016-12-25"
+    ],
+    "datas_ausentes_todas_natal": true,
+    "datas_com_grelha_incompleta": 0,
+    "min_linhas_dia": 1782,
+    "max_linhas_dia": 1782,
+    "id_unico_e_monotonico": true
+  },
+  "resumo_ficheiros": [
+    {
+      "ficheiro": "train.csv",
+      "linhas": 3000888,
+      "colunas": 6,
+      "nomes_colunas": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "sales",
+        "onpromotion"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "date",
+        "store_nbr",
+        "family"
+      ],
+      "duplicados_chave_negocio": 0,
+      "data_min": "2013-01-01",
+      "data_max": "2017-08-15",
+      "datas_distintas": 1684,
+      "ausentes_por_coluna": {},
+      "vendas_zero": 939130,
+      "vendas_zero_pct": 31.29506999261552,
+      "vendas_negativas": 0,
+      "vendas_fraccionarias": 462113,
+      "vendas_media": 357.77574911261877,
+      "vendas_mediana": 11.0,
+      "vendas_desvio_padrao": 1101.997721338,
+      "vendas_maximo": 124717.0
+    },
+    {
+      "ficheiro": "test.csv",
+      "linhas": 28512,
+      "colunas": 5,
+      "nomes_colunas": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "onpromotion"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "date",
+        "store_nbr",
+        "family"
+      ],
+      "duplicados_chave_negocio": 0,
+      "data_min": "2017-08-16",
+      "data_max": "2017-08-31",
+      "datas_distintas": 16,
+      "ausentes_por_coluna": {}
+    },
+    {
+      "ficheiro": "stores.csv",
+      "linhas": 54,
+      "colunas": 5,
+      "nomes_colunas": [
+        "store_nbr",
+        "city",
+        "state",
+        "type",
+        "cluster"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "store_nbr"
+      ],
+      "duplicados_chave_negocio": 0,
+      "ausentes_por_coluna": {}
+    },
+    {
+      "ficheiro": "transactions.csv",
+      "linhas": 83488,
+      "colunas": 3,
+      "nomes_colunas": [
+        "date",
+        "store_nbr",
+        "transactions"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "date",
+        "store_nbr"
+      ],
+      "duplicados_chave_negocio": 0,
+      "data_min": "2013-01-01",
+      "data_max": "2017-08-15",
+      "datas_distintas": 1682,
+      "ausentes_por_coluna": {}
+    },
+    {
+      "ficheiro": "holidays_events.csv",
+      "linhas": 350,
+      "colunas": 6,
+      "nomes_colunas": [
+        "date",
+        "type",
+        "locale",
+        "locale_name",
+        "description",
+        "transferred"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "date",
+        "type",
+        "locale",
+        "locale_name",
+        "description"
+      ],
+      "duplicados_chave_negocio": 0,
+      "data_min": "2012-03-02",
+      "data_max": "2017-12-26",
+      "datas_distintas": 312,
+      "ausentes_por_coluna": {}
+    },
+    {
+      "ficheiro": "oil.csv",
+      "linhas": 1218,
+      "colunas": 2,
+      "nomes_colunas": [
+        "date",
+        "dcoilwtico"
+      ],
+      "valores_ausentes_total": 43,
+      "duplicados_exactos": 0,
+      "chave_negocio": [
+        "date"
+      ],
+      "duplicados_chave_negocio": 0,
+      "data_min": "2013-01-01",
+      "data_max": "2017-08-31",
+      "datas_distintas": 1218,
+      "ausentes_por_coluna": {
+        "dcoilwtico": 43
+      }
+    },
+    {
+      "ficheiro": "sample_submission.csv",
+      "linhas": 28512,
+      "colunas": 2,
+      "nomes_colunas": [
+        "id",
+        "sales"
+      ],
+      "valores_ausentes_total": 0,
+      "duplicados_exactos": 0,
+      "ausentes_por_coluna": {},
+      "vendas_zero": 28512,
+      "vendas_zero_pct": 100.0,
+      "vendas_negativas": 0,
+      "vendas_fraccionarias": 0,
+      "vendas_media": 0.0,
+      "vendas_mediana": 0.0,
+      "vendas_desvio_padrao": 0.0,
+      "vendas_maximo": 0.0
+    }
+  ],
+  "train_estatisticas_extra": {
+    "skewness_vendas": 7.3587578188826415,
+    "percentil_999_vendas": 12076.22554800072,
+    "lojas_com_zero_vendas_por_dia_media": 4.352731591448931,
+    "lojas_com_zero_vendas_por_dia_max": 53,
+    "familias_top5_participacao_pct": 78.71605057410194
+  },
+  "petroleo": {
+    "linhas": 1218,
+    "valores_ausentes_em_linhas_existentes": 43,
+    "datas_ausentes_do_calendario_no_periodo": 486,
+    "datas_uteis_ausentes_do_calendario": 0,
+    "preco_medio": 67.71436595744682,
+    "preco_min": 26.19,
+    "preco_max": 110.62
+  },
+  "feriados_eventos": {
+    "tipos": {
+      "Holiday": 221,
+      "Event": 56,
+      "Additional": 51,
+      "Transfer": 12,
+      "Bridge": 5,
+      "Work Day": 5
+    },
+    "ambitos": {
+      "National": 174,
+      "Local": 152,
+      "Regional": 24
+    },
+    "transferidos_true": 12,
+    "datas_com_multiplos_registos": 31,
+    "locales_locais_sem_loja_correspondente": [],
+    "locales_regionais_sem_estado_correspondente": []
+  },
+  "transacoes_datas_ausentes": [
+    "2013-12-25",
+    "2014-12-25",
+    "2015-12-25",
+    "2016-01-01",
+    "2016-01-03",
+    "2016-12-25"
+  ],
+  "tipos_dados": {
+    "train.csv": {
+      "id": "int64",
+      "date": "datetime64[ns]",
+      "store_nbr": "int64",
+      "family": "object",
+      "sales": "float64",
+      "onpromotion": "int64"
+    },
+    "test.csv": {
+      "id": "int64",
+      "date": "datetime64[ns]",
+      "store_nbr": "int64",
+      "family": "object",
+      "onpromotion": "int64"
+    },
+    "stores.csv": {
+      "store_nbr": "int64",
+      "city": "object",
+      "state": "object",
+      "type": "object",
+      "cluster": "int64"
+    },
+    "transactions.csv": {
+      "date": "datetime64[ns]",
+      "store_nbr": "int64",
+      "transactions": "int64"
+    },
+    "holidays_events.csv": {
+      "date": "datetime64[ns]",
+      "type": "object",
+      "locale": "object",
+      "locale_name": "object",
+      "description": "object",
+      "transferred": "bool"
+    },
+    "oil.csv": {
+      "date": "datetime64[ns]",
+      "dcoilwtico": "float64"
+    }
+  },
+  "file_lookup_check": {
+    "train.csv": 3000888,
+    "test.csv": 28512,
+    "stores.csv": 54,
+    "transactions.csv": 83488,
+    "holidays_events.csv": 350,
+    "oil.csv": 1218,
+    "sample_submission.csv": 28512
+  }
+}

@@ -1,0 +1,8 @@
+ficheiro,linhas,colunas,ausentes,duplicados_exactos,duplicados_chave,data_min,data_max,datas_distintas
+train.csv,3000888,6,0,0,0.0,2013-01-01,2017-08-15,1684.0
+test.csv,28512,5,0,0,0.0,2017-08-16,2017-08-31,16.0
+stores.csv,54,5,0,0,0.0,,,
+transactions.csv,83488,3,0,0,0.0,2013-01-01,2017-08-15,1682.0
+holidays_events.csv,350,6,0,0,0.0,2012-03-02,2017-12-26,312.0
+oil.csv,1218,2,43,0,0.0,2013-01-01,2017-08-31,1218.0
+sample_submission.csv,28512,2,0,0,,,,

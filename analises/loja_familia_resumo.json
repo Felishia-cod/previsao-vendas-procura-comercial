@@ -1,0 +1,41 @@
+{
+  "descricao": "Previsão por loja×família×dia obtida por desagregação hierárquica das previsões validadas a nível família×dia, usando a participação histórica de cada loja na família na janela de 29 dias que termina na origem (t-35 a t-7, sem fuga de informação para o alvo em t).",
+  "modelo_base": "modelos/modelo_seleccionado.joblib (RandomForest_C1, família×dia)",
+  "granularidade_entregue": "date × store_nbr × family",
+  "n_lojas": 54,
+  "n_familias": 33,
+  "horizonte_futuro": [
+    "2017-08-16",
+    "2017-08-22"
+  ],
+  "linhas_futuras": 12474,
+  "avaliacao_holdout_loja_familia": [
+    {
+      "abordagem": "Desagregação hierárquica (partição 29d até origem t-7)",
+      "n_observacoes": 178200,
+      "MAE": 78.21104996477318,
+      "RMSE": 275.5306726240162,
+      "WAPE_pct": 16.37034153068772,
+      "R2": 0.9564866945004236
+    },
+    {
+      "abordagem": "Partição uniforme 1/54",
+      "n_observacoes": 178200,
+      "MAE": 245.5429834368844,
+      "RMSE": 783.4563084418537,
+      "WAPE_pct": 51.39455999038836,
+      "R2": 0.6481871202592794
+    },
+    {
+      "abordagem": "Baseline loja-família lag7",
+      "n_observacoes": 178200,
+      "MAE": 112.88194179404377,
+      "RMSE": 475.7853501998898,
+      "WAPE_pct": 23.627299986997023,
+      "R2": 0.8702509154611502
+    }
+  ],
+  "erro_maximo_reconciliacao_teste": 1.1641532182693481e-10,
+  "erro_maximo_reconciliacao_futuro": 2.9103830456733704e-11,
+  "limitacao": "A participação por loja é estimada a partir do histórico recente; não modela isoladamente promoções, encerramentos ou choques por loja. Intervalos por loja são alocados proporcionalmente aos intervalos conformais por família e não constituem calibração conformal ao nível loja-família."
+}
