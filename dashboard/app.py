@@ -49,19 +49,11 @@ section[data-testid="stSidebar"] .sb-label{
   font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
   color:#9CC4E6; font-weight:700; margin:6px 0 8px 2px;
 }
-section[data-testid="stSidebar"] .sb-nav{display:flex; flex-direction:column; gap:5px;}
-section[data-testid="stSidebar"] .sb-nav-item{
-  display:block; text-decoration:none; color:#EAF3FB;
-  background:rgba(255,255,255,.05); border:1px solid transparent; border-radius:9px;
-  padding:8px 12px; font-size:.92rem; transition:.15s; cursor:pointer;
+section[data-testid="stSidebar"] [data-baseweb="select"] > div{
+  background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.25); color:#fff;
 }
-section[data-testid="stSidebar"] .sb-nav-item:hover{
-  background:rgba(255,255,255,.12); text-decoration:none; color:#fff;
-}
-section[data-testid="stSidebar"] .sb-nav-item.active{
-  background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.35);
-  font-weight:600; color:#fff;
-}
+section[data-testid="stSidebar"] [data-baseweb="select"] span{color:#fff;}
+section[data-testid="stSidebar"] [data-baseweb="select"] svg{fill:#EAF3FB;}
 section[data-testid="stSidebar"] .sb-info{
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
   border-radius:10px; padding:10px 12px; font-size:.8rem; color:#D7E8F7; line-height:1.5;
@@ -266,25 +258,20 @@ def main() -> None:
         f'<p>{COURSE}<br/>2.ª Prova Parcelar · {PROFESSOR}</p></div>',
         unsafe_allow_html=True,
     )
-    secoes = {
-        "1": "1. Visão geral",
-        "2": "2. Análise das vendas",
-        "3": "3. Produtos e lojas",
-        "4": "4. Padrões temporais",
-        "5": "5. Previsões e incerteza",
-        "6": "6. Avaliação e conclusões",
-    }
-    ativa = str(st.query_params.get("seccao", "1"))
-    if ativa not in secoes:
-        ativa = "1"
-    menu = "".join(
-        f'<a class="sb-nav-item{" active" if chave == ativa else ""}" '
-        f'href="?seccao={chave}">{rotulo}</a>'
-        for chave, rotulo in secoes.items()
-    )
     st.sidebar.markdown('<div class="sb-label">Secções</div>', unsafe_allow_html=True)
-    st.sidebar.markdown(f'<div class="sb-nav">{menu}</div>', unsafe_allow_html=True)
-    seccao = secoes[ativa]
+    seccao = st.sidebar.selectbox(
+        "Secções",
+        [
+            "1. Visão geral",
+            "2. Análise das vendas",
+            "3. Produtos e lojas",
+            "4. Padrões temporais",
+            "5. Previsões e incerteza",
+            "6. Avaliação e conclusões",
+        ],
+        label_visibility="collapsed",
+        key="seccao_nav",
+    )
     st.sidebar.divider()
     st.sidebar.markdown('<div class="sb-label">Modelo seleccionado</div>', unsafe_allow_html=True)
     st.sidebar.markdown(
