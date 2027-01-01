@@ -49,11 +49,18 @@ section[data-testid="stSidebar"] .sb-label{
   font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
   color:#9CC4E6; font-weight:700; margin:6px 0 8px 2px;
 }
-section[data-testid="stSidebar"] [data-baseweb="select"] > div{
-  background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.25); color:#fff;
+section[data-testid="stSidebar"] .stButton > button{
+  width:100%; text-align:left; justify-content:flex-start;
+  background:rgba(255,255,255,.05); border:1px solid transparent; border-radius:9px;
+  padding:9px 12px; font-size:.92rem; color:#EAF3FB; font-weight:500;
 }
-section[data-testid="stSidebar"] [data-baseweb="select"] span{color:#fff;}
-section[data-testid="stSidebar"] [data-baseweb="select"] svg{fill:#EAF3FB;}
+section[data-testid="stSidebar"] .stButton > button:hover{
+  background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.18); color:#fff;
+}
+section[data-testid="stSidebar"] .stButton > button[kind="primary"]{
+  background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.40);
+  color:#fff; font-weight:700;
+}
 section[data-testid="stSidebar"] .sb-info{
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
   border-radius:10px; padding:10px 12px; font-size:.8rem; color:#D7E8F7; line-height:1.5;
@@ -258,20 +265,28 @@ def main() -> None:
         f'<p>{COURSE}<br/>2.ª Prova Parcelar · {PROFESSOR}</p></div>',
         unsafe_allow_html=True,
     )
+    secoes = [
+        "1. Visão geral",
+        "2. Análise das vendas",
+        "3. Produtos e lojas",
+        "4. Padrões temporais",
+        "5. Previsões e incerteza",
+        "6. Avaliação e conclusões",
+    ]
+    if "seccao_nav" not in st.session_state:
+        st.session_state["seccao_nav"] = secoes[0]
     st.sidebar.markdown('<div class="sb-label">Secções</div>', unsafe_allow_html=True)
-    seccao = st.sidebar.selectbox(
-        "Secções",
-        [
-            "1. Visão geral",
-            "2. Análise das vendas",
-            "3. Produtos e lojas",
-            "4. Padrões temporais",
-            "5. Previsões e incerteza",
-            "6. Avaliação e conclusões",
-        ],
-        label_visibility="collapsed",
-        key="seccao_nav",
-    )
+    for item in secoes:
+        ativo = st.session_state["seccao_nav"] == item
+        if st.sidebar.button(
+            item,
+            key=f"nav_{item[:1]}",
+            type="primary" if ativo else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["seccao_nav"] = item
+            st.rerun()
+    seccao = st.session_state["seccao_nav"]
     st.sidebar.divider()
     st.sidebar.markdown('<div class="sb-label">Modelo seleccionado</div>', unsafe_allow_html=True)
     st.sidebar.markdown(
