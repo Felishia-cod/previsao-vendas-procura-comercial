@@ -49,16 +49,19 @@ section[data-testid="stSidebar"] .sb-label{
   font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
   color:#9CC4E6; font-weight:700; margin:6px 0 8px 2px;
 }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.25rem;}
+section[data-testid="stSidebar"] .stButton{margin:0;}
 section[data-testid="stSidebar"] .stButton > button{
   width:100%; text-align:left; justify-content:flex-start;
-  background:rgba(255,255,255,.05); border:1px solid transparent; border-radius:9px;
-  padding:9px 12px; font-size:.92rem; color:#EAF3FB; font-weight:500;
+  background:rgba(255,255,255,.05); border:none; border-radius:8px;
+  padding:7px 12px; margin:0; font-size:.92rem; color:#EAF3FB; font-weight:500;
+  box-shadow:none;
 }
 section[data-testid="stSidebar"] .stButton > button:hover{
-  background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.18); color:#fff;
+  background:rgba(255,255,255,.12); color:#fff;
 }
 section[data-testid="stSidebar"] .stButton > button[kind="primary"]{
-  background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.40);
+  background:rgba(255,255,255,.22); border:none;
   color:#fff; font-weight:700;
 }
 section[data-testid="stSidebar"] .sb-info{
